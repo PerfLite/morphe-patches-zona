@@ -26,7 +26,7 @@
 
 | File / Файл | Description / Описание | Link / Ссылка |
 |---|---|---|
-| `patches-1.2.7.mpp` | Morphe patch bundle for FreeZona World · Бандл патчей Morphe для FreeZona World | [Download](https://github.com/PerfLite/morphe-patches-zona/releases/latest/download/patches-1.2.7.mpp) |
+| `patches-1.2.8.mpp` | Morphe patch bundle for FreeZona World · Бандл патчей Morphe для FreeZona World | [Download](https://github.com/PerfLite/morphe-patches-zona/releases/latest/download/patches-1.2.8.mpp) |
 
 > Older versions and changelogs: [Releases](https://github.com/PerfLite/morphe-patches-zona/releases) ·
 > Старые версии и список изменений: [Релизы](https://github.com/PerfLite/morphe-patches-zona/releases)
@@ -41,6 +41,7 @@ A [Morphe](https://morphe.software/) patch source for **FreeZona World** (`free.
 
 - **Force landscape player:** Switches to landscape orientation when movie or series playback starts.
 - **Preferred quality priority:** Plays at the quality from the "Preferred quality" setting instead of the last quality chosen by hand, keeping the chosen voice-over, and waits for preferred quality sources before falling back.
+- **Voiceover filter:** Filters audio tracks/voiceovers by preferred (priority order) and excluded keywords during autoplay.
 - **Install as a separate app:** Installs the patched app beside the original one under its own package name and app name, so the original keeps updating on its own.
 - **Video buffer:** Increases ExoPlayer buffer duration (10 min min, 20 min max) to eliminate stutter and rebuffering on slow connections.
 - **Disable analytics:** Disables internal event tracking, ClickHouse telemetry, crash reporting, and AppMetrica SDK to enhance privacy and battery life.
@@ -77,6 +78,7 @@ GPL-3.0 — see [LICENSE](LICENSE).
 
 - **Автоповорот в ландшафт (Force landscape player):** Автоматически переключает плеер в альбомную ориентацию при старте воспроизведения фильма или сериала.
 - **Приоритет качества (Preferred quality priority):** Запускает видео в качестве из настройки «Предпочитаемое качество» вместо последнего выбранного вручную, сохраняет озвучку и ожидает загрузки потоков высокого качества перед переключением на более низкое.
+- **Фильтр озвучек (Voiceover filter):** Фильтрует аудиодорожки/озвучки по предпочитаемым (в порядке приоритета) и исключённым ключевым словам при автовоспроизведении.
 - **Установка отдельным приложением (Install as a separate app):** Устанавливает пропатченную версию рядом с оригиналом под собственным именем пакета, позволяя оригиналу обновляться самостоятельно.
 - **Видеобуфер (Video buffer):** Увеличивает буфер ExoPlayer (10 минут минимум, 20 минут максимум) для стабильного воспроизведения без подгрузок и заиканий.
 - **Отключение аналитики (Disable analytics):** Вырезает трекинг событий, телеметрию ClickHouse, отчёты о сбоях и AppMetrica SDK для приватности и экономии батареи.
