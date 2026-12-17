@@ -24,7 +24,6 @@
   <g clip-path="url(#cardClip)">
     <!-- Background -->
     <rect width="1200" height="260" fill="#1e2327"/>
-    <rect x="0" y="0" width="12" height="260" fill="#4f8cff"/>
 
     <!-- Falling snow (subtle, layered speeds & sizes) -->
     <g fill="#ffffff">
