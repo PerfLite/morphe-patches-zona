@@ -224,21 +224,20 @@ val voiceoverFilterPatch = bytecodePatch(
             """,
         )
 
-        // Add helper: private static morpheFilterPreferred(List items): List
+        // Add helper: private static morpheFilterPreferred(List items, boolean allowFallback): List
         filterChainClass.addStaticHelper(
             name = "morpheFilterPreferred",
-            paramTypes = listOf("Ljava/util/List;"),
+            paramTypes = listOf("Ljava/util/List;", "Z"),
             returnType = "Ljava/util/List;",
-            registerCount = 9,
+            registerCount = 10,
             smali = """
                 const-string v0, "${escapeSmaliString(preferred)}"
                 invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
                 move-result v1
                 if-nez v1, :cond_return_orig
-                invoke-interface {p0}, Ljava/util/List;->size()I
+                invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
                 move-result v1
-                const/4 v2, 0x1
-                if-gt v1, v2, :cond_start
+                if-eqz v1, :cond_start
                 :cond_return_orig
                 return-object p0
                 :cond_start
@@ -248,7 +247,7 @@ val voiceoverFilterPatch = bytecodePatch(
                 array-length v1, v0
                 const/4 v2, 0x0
                 :goto_kws
-                if-ge v2, v1, :cond_return_orig
+                if-ge v2, v1, :cond_no_match
                 aget-object v3, v0, v2
                 new-instance v4, Ljava/util/ArrayList;
                 invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
@@ -275,6 +274,11 @@ val voiceoverFilterPatch = bytecodePatch(
                 :cond_next_kw
                 add-int/lit8 v2, v2, 0x1
                 goto :goto_kws
+                :cond_no_match
+                if-nez p1, :cond_return_orig
+                new-instance v0, Ljava/util/ArrayList;
+                invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+                return-object v0
             """,
         )
 
@@ -301,12 +305,14 @@ val voiceoverFilterPatch = bytecodePatch(
                     val insn = insns[index]
                     if (insn.opcode == Opcode.RETURN_OBJECT) {
                         val reg = (insn as OneRegisterInstruction).registerA
-                        method.replaceInstruction(
-                            index,
-                            "invoke-static {v$reg}, $chainType->morpheFilterPreferred(Ljava/util/List;)Ljava/util/List;",
+                        val flagReg = if (reg == 0) 1 else 0
+                        method.replaceInstruction(index, "const/4 v$flagReg, $allowFallback")
+                        method.addInstruction(
+                            index + 1,
+                            "invoke-static {v$reg, v$flagReg}, $chainType->morpheFilterPreferred(Ljava/util/List;Z)Ljava/util/List;",
                         )
-                        method.addInstruction(index + 1, "move-result-object v$reg")
-                        method.addInstruction(index + 2, "return-object v$reg")
+                        method.addInstruction(index + 2, "move-result-object v$reg")
+                        method.addInstruction(index + 3, "return-object v$reg")
                     }
                 }
             }

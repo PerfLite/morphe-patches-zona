@@ -26,7 +26,7 @@
 
 | File / Файл | Description / Описание | Link / Ссылка |
 |---|---|---|
-| `patches-1.2.8.mpp` | Morphe patch bundle for FreeZona World · Бандл патчей Morphe для FreeZona World | [Download](https://github.com/PerfLite/morphe-patches-zona/releases/latest/download/patches-1.2.8.mpp) |
+| `patches-1.2.9.mpp` | Morphe patch bundle for FreeZona World · Бандл патчей Morphe для FreeZona World | [Download](https://github.com/PerfLite/morphe-patches-zona/releases/latest/download/patches-1.2.9.mpp) |
 
 > Older versions and changelogs: [Releases](https://github.com/PerfLite/morphe-patches-zona/releases) ·
 > Старые версии и список изменений: [Релизы](https://github.com/PerfLite/morphe-patches-zona/releases)
@@ -45,6 +45,7 @@ A [Morphe](https://morphe.software/) patch source for **FreeZona World** (`free.
 - **Install as a separate app:** Installs the patched app beside the original one under its own package name and app name, so the original keeps updating on its own.
 - **Video buffer:** Increases ExoPlayer buffer duration (10 min min, 20 min max) to eliminate stutter and rebuffering on slow connections.
 - **Disable analytics:** Disables internal event tracking, ClickHouse telemetry, crash reporting, and AppMetrica SDK to enhance privacy and battery life.
+- **Disable updates:** Disables in-app auto-update checks, APK downloads, and update install prompts.
 
 ### Install
 
@@ -82,6 +83,7 @@ GPL-3.0 — see [LICENSE](LICENSE).
 - **Установка отдельным приложением (Install as a separate app):** Устанавливает пропатченную версию рядом с оригиналом под собственным именем пакета, позволяя оригиналу обновляться самостоятельно.
 - **Видеобуфер (Video buffer):** Увеличивает буфер ExoPlayer (10 минут минимум, 20 минут максимум) для стабильного воспроизведения без подгрузок и заиканий.
 - **Отключение аналитики (Disable analytics):** Вырезает трекинг событий, телеметрию ClickHouse, отчёты о сбоях и AppMetrica SDK для приватности и экономии батареи.
+- **Отключение обновлений (Disable updates):** Отключает встроенную проверку обновлений, скачивание APK и запросы на установку обновления.
 
 ### Установка
 
