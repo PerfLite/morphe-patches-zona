@@ -179,8 +179,6 @@
     </g>
 
     <!-- Text -->
-    <text x="600" y="130" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="600" class="title">Zona Patches</text>
-    <text x="600" y="182" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" class="subtitle">Morphe patches for FreeZona World · Патчи Morphe для FreeZona World</text>
-    <text x="600" y="232" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" class="author">PerfLite</text>
+    <text x="600" y="150" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="600" class="title">Zona Patches</text>
   </g>
 </svg>
