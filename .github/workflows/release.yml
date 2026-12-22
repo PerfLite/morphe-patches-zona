@@ -41,17 +41,22 @@ jobs:
         run: |
           CURRENT_TAG="${GITHUB_REF_NAME}"
           PREV_TAG=$(git describe --tags --abbrev=0 "${CURRENT_TAG}^" 2>/dev/null || echo "")
+          BUNDLE_DESC=$(python3 -c "import json; print(json.load(open('patches-bundle.json', encoding='utf-8')).get('description', '').strip())" 2>/dev/null || echo "")
           {
             echo "## Изменения"
             echo ""
-            if [ -n "$PREV_TAG" ]; then
+            if [ -n "$BUNDLE_DESC" ]; then
+              echo "$BUNDLE_DESC"
+            elif [ -n "$PREV_TAG" ]; then
               git log "${PREV_TAG}..${CURRENT_TAG}" --no-merges --pretty=format:"- %s"
               echo ""
-              echo ""
-              echo "**Full Changelog**: https://github.com/${GITHUB_REPOSITORY}/compare/${PREV_TAG}...${CURRENT_TAG}"
             else
               git log "${CURRENT_TAG}" --no-merges --pretty=format:"- %s"
               echo ""
+            fi
+            if [ -n "$PREV_TAG" ]; then
+              echo ""
+              echo "**Full Changelog**: https://github.com/${GITHUB_REPOSITORY}/compare/${PREV_TAG}...${CURRENT_TAG}"
             fi
           } > release_notes.md
 
