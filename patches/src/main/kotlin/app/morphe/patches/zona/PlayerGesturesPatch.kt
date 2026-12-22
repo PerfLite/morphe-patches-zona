@@ -5,7 +5,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.intOption
+import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
@@ -84,15 +84,15 @@ val playerGesturesPatch = bytecodePatch(
     val enableBrightnessOption = booleanOption(
         key = "enableBrightness",
         default = true,
-        title = "Brightness gesture (left vertical swipe)",
-        description = "Adjust screen brightness with a vertical swipe on the left half of the player.",
+        title = "Brightness gesture (left edge vertical swipe)",
+        description = "Adjust screen brightness with a vertical swipe on the left edge (25%) of the player.",
     )
 
     val enableVolumeOption = booleanOption(
         key = "enableVolume",
         default = true,
-        title = "Volume gesture (right vertical swipe)",
-        description = "Adjust media volume with a vertical swipe on the right half of the player.",
+        title = "Volume gesture (right edge vertical swipe)",
+        description = "Adjust media volume with a vertical swipe on the right edge (25%) of the player.",
     )
 
     val enableSeekOption = booleanOption(
@@ -102,19 +102,19 @@ val playerGesturesPatch = bytecodePatch(
         description = "Seek forward or backward with a horizontal swipe along the bottom 30% of the player.",
     )
 
-    val seekStepSecondsOption = intOption(
+    val seekStepSecondsOption = stringOption(
         key = "seekStepSeconds",
-        default = 15,
+        default = "",
         title = "Seek step (seconds)",
-        description = "Number of seconds to jump per bottom horizontal swipe. Allowed range: 5 to 60.",
-        required = true,
-    ) { it != null && it in 5..60 }
+        description = "Number of seconds to jump per bottom horizontal swipe (5 to 60). Default: 15.",
+        required = false,
+    )
 
     execute {
         val enableBrightness = if (enableBrightnessOption.value != false) 1 else 0
         val enableVolume = if (enableVolumeOption.value != false) 1 else 0
         val enableSeek = if (enableSeekOption.value != false) 1 else 0
-        val seekStepSec = seekStepSecondsOption.value ?: 15
+        val seekStepSec = (seekStepSecondsOption.value?.trim()?.toIntOrNull() ?: 15).coerceIn(5, 60)
 
         val playerClass = mutableClassDefBy(MainPlayerConstructorFingerprint.classDef)
         val playerType = playerClass.type
@@ -622,23 +622,27 @@ val playerGesturesPatch = bytecodePatch(
                 move-result v2
                 const/high16 v10, 0x42100000
 
-                # Vertical gesture?
+                # Vertical gesture? Only trigger on left 25% or right 25% edges.
                 cmpl-float v11, v2, v0
                 if-lez v11, :cond_check_horiz
                 cmpl-float v11, v2, v10
                 if-lez v11, :cond_check_horiz
                 int-to-float v0, v8
-                const/high16 v2, 0x3f000000
-                mul-float/2addr v0, v2
-                cmpg-float v0, v3, v0
-                if-gez v0, :cond_right_side
+                const/high16 v2, 0x3e800000
+                mul-float/2addr v2, v0
+                cmpg-float v2, v3, v2
+                if-gez v2, :cond_check_right
                 const/4 v0, $enableBrightness
                 if-eqz v0, :cond_ret_false3
                 const/4 v9, 0x1
                 sput v9, $MAIN_ACTIVITY_CLASS->morpheGestureMode:I
                 goto :cond_locked
 
-                :cond_right_side
+                :cond_check_right
+                const/high16 v2, 0x3f400000
+                mul-float/2addr v0, v2
+                cmpl-float v0, v3, v0
+                if-lez v0, :cond_ret_false3
                 const/4 v0, $enableVolume
                 if-eqz v0, :cond_ret_false3
                 const/4 v9, 0x2
